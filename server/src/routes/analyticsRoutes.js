@@ -1,0 +1,1 @@
+import {Router} from 'express';import {getOverview,weekly,monthly} from '../controllers/analyticsController.js';const r=Router();r.get('/overview',getOverview);r.get('/weekly',weekly);r.get('/monthly',monthly);export default r;

@@ -1,0 +1,1 @@
+import {Router} from 'express';import {overview,users,activity} from '../controllers/adminController.js';const r=Router();r.get('/overview',overview);r.get('/users',users);r.get('/users/:id/activity',activity);export default r;

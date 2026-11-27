@@ -1,0 +1,2 @@
+import {Router} from 'express';import {body} from 'express-validator';import {upsert,today,byHabit,remove} from '../controllers/checkinController.js';import {validate} from '../validators/validate.js';
+const r=Router();r.post('/',[body('habitId').isMongoId(),body('value').optional().isFloat({min:0}),body('note').optional().isLength({max:300})],validate,upsert);r.get('/today',today);r.get('/habit/:habitId',byHabit);r.delete('/:id',remove);export default r;

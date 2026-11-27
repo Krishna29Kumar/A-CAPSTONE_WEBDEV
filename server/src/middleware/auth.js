@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken'; import User from '../models/User.js';
+export async function protect(req,res,next){try{const value=req.headers.authorization||'';const token=value.startsWith('Bearer ')?value.slice(7):'';if(!token)return res.status(401).json({success:false,message:'Please sign in to continue'});const payload=jwt.verify(token,process.env.JWT_ACCESS_SECRET);req.user=await User.findById(payload.sub);if(!req.user)return res.status(401).json({success:false,message:'Session is no longer valid'});next();}catch{return res.status(401).json({success:false,message:'Session expired. Please sign in again'});}}
+export function adminOnly(req,res,next){if(req.user?.role!=='admin')return res.status(403).json({success:false,message:'Administrator access required'});next();}
